@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <string.h>
 
-// Временная заглушка метода тиммейта
+// Временная заглушка метода влада
 void client_print_info(const Client *self) {
     printf("ID: %d, Name: %s\n", self->id, self->name);
 }
