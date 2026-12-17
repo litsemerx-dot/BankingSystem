@@ -2,6 +2,7 @@
 #include "account.h"
 #include "transaction.h"
 #include <stdio.h>
+#include <stdint.h>
 
 int main(void) {
     Client *client_a = NULL;
@@ -64,6 +65,89 @@ int main(void) {
     printf("\nFinal state:\n");
     account_a->print_info(account_a);
     account_b->print_info(account_b);
+
+    // ЗДЕСЬ ПРОПИСАЛ ПРОСТО МЕНЮ, ОФОРМЛЕНИЕ
+
+    int choice, number, amount, status;
+    int transaction_id = 3;
+
+    while(1) {
+        printf("\n===== BANKING SYSTEM =====\n");
+        printf("1. Show accounts\n");
+        printf("2. Deposit\n");
+        printf("3. Withdraw\n");
+        printf("4. Transfer\n");
+        printf("0. Exit\n");
+
+        printf("Choose operation: ");
+        if (scanf("%d", &choice) != 1)
+            break;
+
+        if (choice == 0)
+            break;
+
+        if (choice == 1) {
+            account_a->print_info(account_a);
+            account_b->print_info(account_b);
+            continue;
+        }
+
+        if (choice < 2 || choice > 4)
+        continue;
+
+        printf("Choose account (1 or 2): ");
+        if (scanf("%d", &number) != 1)
+            break;
+
+        if (number != 1 && number != 2)
+            continue;
+
+        BankAccount *selected =
+            number == 1 ? account_a : account_b;
+
+        printf("Amount in RUB: ");
+        if (scanf("%d", &amount) != 1)
+            break;
+
+        if (amount <= 0) {
+            printf("Invalid amount!\n");
+            continue;
+        }
+
+        int64_t money = (int64_t)amount * 100;
+
+        if (choice == 2) {
+            status = selected->deposit(selected, money);
+        }
+        else if (choice == 3) {
+            status = selected->withdraw(selected, money);
+        }
+        else {
+        BankAccount *receiver =
+            selected == account_a ? account_b : account_a;
+
+        Transaction *t = create_transaction(
+            transaction_id++, selected, receiver, money
+        );
+
+        if (t == NULL)
+            continue;
+
+        status = t->execute(t);
+        t->destroy(t);
+    }
+
+        if (status == 0)
+            printf("Operation successful!\n");
+        else
+            printf("Operation rejected!\n");
+
+        account_a->print_info(account_a);
+        account_b->print_info(account_b);
+    }
+
+
+    // ДО СЮДА
 
     result = 0;
 
