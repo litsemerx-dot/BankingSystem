@@ -36,3 +36,9 @@ void client_destroy(Client *self){
 
 
     
+void client_print_info(const Client *self) {
+    if (self == NULL)
+        return;
+
+    printf("Client ID: %d, Name: %s\n", self->id, self->name);
+}
